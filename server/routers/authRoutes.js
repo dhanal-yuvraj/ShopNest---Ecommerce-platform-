@@ -1,7 +1,17 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const {registerUser, loginUser, logoutUser} = require('../controllers/authControllers')
+const {
+  registerUser,
+  loginUser,
+  getUser,
+  verifyEmail,
+} = require("../controllers/authControllers");
+const { protect } = require("../middlewares/authMiddleware");
+const { admin } = require("../middlewares/adminMiddleware");
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);
-router.post("/user", logoutUser);
+router.get("/users", protect, admin, getUser);
+router.post("/verify-email", verifyEmail);
+
+module.exports = router;
